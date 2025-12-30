@@ -1,34 +1,59 @@
-<template>
-  <v-container class="mt-8">
-    <v-row>
-      <v-col cols="12" class="text-center">
-        <h1 class="text-h3 font-weight-bold mb-4">Vuetify 示例项目</h1>
-        <p class="text-h6">点击下方按钮查看 Vuetify 组件示例</p>
-      </v-col>
-    </v-row>
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 
-    <v-row justify="center">
-      <v-col cols="12" md="6">
-        <v-card class="pa-6">
-          <v-card-title class="text-h5 mb-4">Vuetify 组件示例</v-card-title>
-          <v-card-text>
-            <p>这是一个展示 Vuetify 框架各种 UI 组件的示例页面。</p>
-          </v-card-text>
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn color="primary" size="large" to="/VuetifyExamplePage" append-icon="mdi-arrow-right">
-              查看示例
-            </v-btn>
-            <v-btn color="primary" size="large" to="/layouts/BaseLine" append-icon="mdi-arrow-right">
-              baseline界面
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-col>
-    </v-row>
-  </v-container>
-</template>
+// 导航抽屉默认展开
+const drawer = ref(true)
 
-<script lang="ts" setup>
-// 导入 Vuetify 组件
+// 获取当前路由
+const route = useRoute()
+
+// 定义页面标题映射
+const pageTitleMap: Record<string, string> = {
+  '/sub_pages/main': '主页',
+  '/sub_pages/example': '控件示例',
+  '/sub_pages/users': '用户管理',
+  '/sub_pages/settings': '设置'
+}
+
+// 根据当前路由设置页面标题
+const currentPageTitle = ref('Application')
+
+// 监听路由变化，更新页面标题
+watch(
+  () => route.path,
+  (newPath) => {
+    const title = pageTitleMap[newPath] || 'Application'
+    currentPageTitle.value = title
+    document.title = title + ' - 我的Vuetify应用'
+  },
+  { immediate: true } // 立即执行一次，确保初始页面标题正确
+)
 </script>
+
+<template>
+  <v-app id="inspire">
+    <v-navigation-drawer v-model="drawer">
+      <v-list nav>
+        <v-list-item title="主页" value="main" to="/sub_pages/main"></v-list-item>
+        <v-list-item title="控件示例" value="example" to="/sub_pages/example"></v-list-item>
+        <v-list-item title="用户管理" value="users" to="/sub_pages/users"></v-list-item>
+        <v-list-item title="设置" value="settings" to="/sub_pages/settings"></v-list-item>
+      </v-list>
+    </v-navigation-drawer>
+
+    <v-app-bar>
+      <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
+
+      <v-app-bar-title>{{ currentPageTitle }}</v-app-bar-title>
+    </v-app-bar>
+
+    <v-main>
+      <router-view v-slot="{ Component }">
+        <v-fade-transition hide-on-leave>
+          <component :is="Component" />
+        </v-fade-transition>
+      </router-view>
+    </v-main>
+  </v-app>
+</template>

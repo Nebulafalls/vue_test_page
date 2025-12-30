@@ -1,17 +1,7 @@
 <template>
-  <v-app>
-    <v-main>
-      <router-view v-slot="{ Component }">
-        <template v-if="Component">
-          <Suspense>
-            <component :is="Component" />
-          </Suspense>
-        </template>
-      </router-view>
-    </v-main>
-  </v-app>
+  <index />
 </template>
 
 <script lang="ts" setup>
-//
+import index from './pages/index.vue'
 </script>

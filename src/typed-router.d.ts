@@ -19,11 +19,10 @@ declare module 'vue-router/auto-routes' {
    */
   export interface RouteNamedMap {
     '/': RouteRecordInfo<'/', '/', Record<never, never>, Record<never, never>>,
-    '/layouts/BaseLine': RouteRecordInfo<'/layouts/BaseLine', '/layouts/BaseLine', Record<never, never>, Record<never, never>>,
     '/sub_pages/Example': RouteRecordInfo<'/sub_pages/Example', '/sub_pages/Example', Record<never, never>, Record<never, never>>,
+    '/sub_pages/Main': RouteRecordInfo<'/sub_pages/Main', '/sub_pages/Main', Record<never, never>, Record<never, never>>,
     '/sub_pages/Settings': RouteRecordInfo<'/sub_pages/Settings', '/sub_pages/Settings', Record<never, never>, Record<never, never>>,
     '/sub_pages/Users': RouteRecordInfo<'/sub_pages/Users', '/sub_pages/Users', Record<never, never>, Record<never, never>>,
-    '/VuetifyExamplePage': RouteRecordInfo<'/VuetifyExamplePage', '/VuetifyExamplePage', Record<never, never>, Record<never, never>>,
   }
 
   /**
@@ -41,12 +40,12 @@ declare module 'vue-router/auto-routes' {
       routes: '/'
       views: never
     }
-    'src/pages/layouts/BaseLine.vue': {
-      routes: '/layouts/BaseLine'
-      views: never
-    }
     'src/pages/sub_pages/Example.vue': {
       routes: '/sub_pages/Example'
+      views: never
+    }
+    'src/pages/sub_pages/Main.vue': {
+      routes: '/sub_pages/Main'
       views: never
     }
     'src/pages/sub_pages/Settings.vue': {
@@ -55,10 +54,6 @@ declare module 'vue-router/auto-routes' {
     }
     'src/pages/sub_pages/Users.vue': {
       routes: '/sub_pages/Users'
-      views: never
-    }
-    'src/pages/VuetifyExamplePage.vue': {
-      routes: '/VuetifyExamplePage'
       views: never
     }
   }
