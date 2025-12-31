@@ -13,7 +13,8 @@ const pageTitleMap: Record<string, string> = {
   '/sub_pages/main': '主页',
   '/sub_pages/example': '控件示例',
   '/sub_pages/users': '用户管理',
-  '/sub_pages/settings': '设置'
+  '/sub_pages/settings': '设置',
+  '/sub_pages/test': '测试页面'
 }
 
 // 根据当前路由设置页面标题
@@ -36,9 +37,7 @@ watch(
     <v-navigation-drawer v-model="drawer">
       <v-list nav>
         <v-list-item title="主页" value="main" to="/sub_pages/main"></v-list-item>
-        <v-list-item title="控件示例" value="example" to="/sub_pages/example"></v-list-item>
-        <v-list-item title="用户管理" value="users" to="/sub_pages/users"></v-list-item>
-        <v-list-item title="设置" value="settings" to="/sub_pages/settings"></v-list-item>
+        <v-list-item title="测试页面" value="test" to="/sub_pages/test"></v-list-item>
       </v-list>
     </v-navigation-drawer>
 

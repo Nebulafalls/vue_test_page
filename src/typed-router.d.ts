@@ -19,10 +19,8 @@ declare module 'vue-router/auto-routes' {
    */
   export interface RouteNamedMap {
     '/': RouteRecordInfo<'/', '/', Record<never, never>, Record<never, never>>,
-    '/sub_pages/Example': RouteRecordInfo<'/sub_pages/Example', '/sub_pages/Example', Record<never, never>, Record<never, never>>,
     '/sub_pages/Main': RouteRecordInfo<'/sub_pages/Main', '/sub_pages/Main', Record<never, never>, Record<never, never>>,
-    '/sub_pages/Settings': RouteRecordInfo<'/sub_pages/Settings', '/sub_pages/Settings', Record<never, never>, Record<never, never>>,
-    '/sub_pages/Users': RouteRecordInfo<'/sub_pages/Users', '/sub_pages/Users', Record<never, never>, Record<never, never>>,
+    '/sub_pages/TestPage': RouteRecordInfo<'/sub_pages/TestPage', '/sub_pages/TestPage', Record<never, never>, Record<never, never>>,
   }
 
   /**
@@ -40,20 +38,12 @@ declare module 'vue-router/auto-routes' {
       routes: '/'
       views: never
     }
-    'src/pages/sub_pages/Example.vue': {
-      routes: '/sub_pages/Example'
-      views: never
-    }
     'src/pages/sub_pages/Main.vue': {
       routes: '/sub_pages/Main'
       views: never
     }
-    'src/pages/sub_pages/Settings.vue': {
-      routes: '/sub_pages/Settings'
-      views: never
-    }
-    'src/pages/sub_pages/Users.vue': {
-      routes: '/sub_pages/Users'
+    'src/pages/sub_pages/TestPage.vue': {
+      routes: '/sub_pages/TestPage'
       views: never
     }
   }

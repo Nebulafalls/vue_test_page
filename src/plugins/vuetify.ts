@@ -5,7 +5,6 @@
  */
 
 // Styles
-import '@mdi/font/css/materialdesignicons.css'
 import 'vuetify/styles'
 
 // Composables
@@ -16,4 +15,9 @@ export default createVuetify({
   theme: {
     defaultTheme: 'system',
   },
+  icons: {
+    defaultSet: 'mdi',
+    aliases: {},
+    sets: {},
+  }
 })

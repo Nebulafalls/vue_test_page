@@ -10,5 +10,10 @@
 </template>
 
 <script lang="ts">
-// Main页面的逻辑
+import { defineComponent } from 'vue'
+
+export default defineComponent({
+    name: 'MainPage',
+    // Main页面的逻辑
+})
 </script>

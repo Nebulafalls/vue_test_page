@@ -8,3 +8,8 @@
 // @use 'vuetify/settings' with (
 //   $color-pack: false
 // );
+
+// 只保留必要的主题配置
+@use 'vuetify/settings' with (
+  $color-pack: false
+);
