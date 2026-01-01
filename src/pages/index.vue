@@ -11,10 +11,7 @@ const route = useRoute()
 // 定义页面标题映射
 const pageTitleMap: Record<string, string> = {
   '/sub_pages/main': '主页',
-  '/sub_pages/example': '控件示例',
-  '/sub_pages/users': '用户管理',
-  '/sub_pages/settings': '设置',
-  '/sub_pages/test': '测试页面'
+  '/sub_pages/testpage': '测试页面'
 }
 
 // 根据当前路由设置页面标题
@@ -37,7 +34,7 @@ watch(
     <v-navigation-drawer v-model="drawer">
       <v-list nav>
         <v-list-item title="主页" value="main" to="/sub_pages/main"></v-list-item>
-        <v-list-item title="测试页面" value="test" to="/sub_pages/test"></v-list-item>
+        <v-list-item title="测试页面" value="testpage" to="/sub_pages/testpage"></v-list-item>
       </v-list>
     </v-navigation-drawer>
 
